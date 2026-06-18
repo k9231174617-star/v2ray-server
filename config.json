@@ -10,14 +10,29 @@
         "clients": [
           {
             "id": "3b7d4e92-4a2f-11ed-b878-0242ac120002",
-            "flow": "xtls-rprx-vision"
+            "flow": ""
           }
         ],
         "decryption": "none"
       },
       "streamSettings": {
-        "network": "tcp",
-        "security": "none"
+        "network": "ws",
+        "wsSettings": {
+          "path": "/vless"
+        }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": ["http", "tls"]
+      }
+    },
+    {
+      "port": 8888,
+      "protocol": "shadowsocks",
+      "settings": {
+        "method": "chacha20-ietf-poly1305",
+        "password": "render123",
+        "udp": true
       }
     }
   ],
